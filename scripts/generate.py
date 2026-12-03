@@ -225,22 +225,40 @@ def rebuild_index(meta):
     with open("docs/index.html", "w", encoding="utf-8") as f:
         f.write(index_html)
 
+def generate_seo_files(meta):
+    base_url = "https://jin7171.github.io/korea-item-pick"
+    today = datetime.datetime.now().strftime("%Y-%m-%d")
+
+    urls = [f"  <url>\n    <loc>{base_url}/</loc>\n    <lastmod>{today}</lastmod>\n  </url>"]
+    for item in meta:
+        urls.append(f"  <url>\n    <loc>{base_url}/posts/{item['slug']}.html</loc>\n    <lastmod>{item['date']}</lastmod>\n  </url>")
+
+    sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>"
+    with open("docs/sitemap.xml", "w", encoding="utf-8") as f:
+        f.write(sitemap_xml)
+
+    robots_txt = f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n"
+    with open("docs/robots.txt", "w", encoding="utf-8") as f:
+        f.write(robots_txt)
+    print("sitemap.xml 및 robots.txt 생성 완료!")
+
 def main():
     fix_existing_posts()
     meta = load_meta()
     done_slugs = {item["slug"] for item in meta}
     next_topic = next((t for t in TOPICS if t["slug"] not in done_slugs), None)
 
-    if not next_topic:
+    if next_topic:
+        print(f"생성 중: {next_topic['title']}")
+        new_entry = generate_post(next_topic)
+        meta.append(new_entry)
+        save_meta(meta)
+        rebuild_index(meta)
+    else:
         print("모든 주제가 이미 발행되었습니다.")
-        return
 
-    print(f"생성 중: {next_topic['title']}")
-    new_entry = generate_post(next_topic)
-    meta.append(new_entry)
-    save_meta(meta)
-    rebuild_index(meta)
-    print("발행 및 메인 페이지 업데이트 완료!")
+    generate_seo_files(meta)
+    print("작업 완료!")
 
 if __name__ == "__main__":
     main()
