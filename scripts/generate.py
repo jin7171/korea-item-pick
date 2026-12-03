@@ -48,7 +48,7 @@ def generate_post(topic):
 5. 문체는 신뢰감 있고 간결한 한국어 존댓말을 사용하세요. 마크다운 코드블록(```html) 없이 순수 HTML만 출력하세요.
 """
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
     )
     content = response.text.strip()
