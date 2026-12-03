@@ -6,12 +6,42 @@ import urllib.parse
 from google import genai
 
 TOPICS = [
-    {"slug": "mini-humidifier-top3", "title": "자취방·사무실용 가성비 미니 가습기 추천 TOP 3 스펙 비교", "keyword": "가성비 미니 가습기"},
-    {"slug": "desk-monitor-lightbar", "title": "눈 편한 데스크테리어 모니터 라이트바 가성비 추천 TOP 3 비교", "keyword": "모니터 라이트바"},
-    {"slug": "wireless-vertical-mouse", "title": "손목 통증 줄이는 가성비 무선 버티컬 마우스 TOP 3 비교", "keyword": "무선 버티컬 마우스"},
-    {"slug": "mini-air-fryer-1person", "title": "1인 가구 자취생 필수템 미니 에어프라이어 TOP 3 스펙 비교", "keyword": "1인용 미니 에어프라이어"},
-    {"slug": "gan-multi-charger-65w", "title": "노트북·폰 동시충전 65W GaN 멀티충전기 가성비 TOP 3 비교", "keyword": "65W GaN 멀티충전기"},
-    {"slug": "mechanical-keyboard-50k", "title": "사무실 저소음 5만원대 가성비 기계식 키보드 추천 TOP 3", "keyword": "저소음 가성비 기계식 키보드"},
+    {
+        "slug": "mini-humidifier-top3",
+        "title": "자취방·사무실용 가성비 미니 가습기 추천 TOP 3 스펙 비교",
+        "keyword": "가성비 미니 가습기",
+        "coupang_url": "https://link.coupang.com/a/jbRfSr8Kmy"
+    },
+    {
+        "slug": "desk-monitor-lightbar",
+        "title": "눈 편한 데스크테리어 모니터 라이트바 가성비 추천 TOP 3 비교",
+        "keyword": "모니터 라이트바",
+        "coupang_url": "https://link.coupang.com/a/jbRjDDTHuC"
+    },
+    {
+        "slug": "wireless-vertical-mouse",
+        "title": "손목 통증 줄이는 가성비 무선 버티컬 마우스 TOP 3 비교",
+        "keyword": "무선 버티컬 마우스",
+        "coupang_url": "https://link.coupang.com/a/jbRlDavNVk"
+    },
+    {
+        "slug": "mini-air-fryer-1person",
+        "title": "1인 가구 자취생 필수템 미니 에어프라이어 TOP 3 스펙 비교",
+        "keyword": "1인용 미니 에어프라이어",
+        "coupang_url": "https://link.coupang.com/a/jbRnoebBsa"
+    },
+    {
+        "slug": "gan-multi-charger-65w",
+        "title": "노트북·폰 동시충전 65W GaN 멀티충전기 가성비 TOP 3 비교",
+        "keyword": "65W GaN 멀티충전기",
+        "coupang_url": "https://link.coupang.com/a/jbRpkY6H2y"
+    },
+    {
+        "slug": "mechanical-keyboard-50k",
+        "title": "사무실 저소음 5만원대 가성비 기계식 키보드 추천 TOP 3",
+        "keyword": "저소음 가성비 기계식 키보드",
+        "coupang_url": "https://link.coupang.com/a/jbRrjJ3gGq"
+    },
     {"slug": "portable-hand-warmer", "title": "겨울 출퇴근 필수품 충전식 손난로 보조배터리 TOP 3 비교", "keyword": "충전식 손난로"},
     {"slug": "desk-foot-warmer", "title": "사무실 책상 밑 발난로 파티션 히터 가성비 TOP 3 비교", "keyword": "사무실 발난로"},
     {"slug": "laptop-stand-aluminum", "title": "거북목 예방 알루미늄 노트북 거치대 가성비 TOP 3 비교", "keyword": "알루미늄 노트북 거치대"},
@@ -31,9 +61,37 @@ def save_meta(meta):
     with open(META_FILE, "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=2)
 
+def fix_existing_posts():
+    """기존 발행 글의 깨진 CSS 복구 및 쿠팡 파트너스 수익 링크 일괄 반영"""
+    for topic in TOPICS:
+        filepath = os.path.join(POSTS_DIR, f"{topic['slug']}.html")
+        if not os.path.exists(filepath):
+            continue
+
+        with open(filepath, "r", encoding="utf-8") as f:
+            html = f.read()
+
+        # 1. 깨진 Tailwind CSS 주소 복구
+        html = html.replace(
+            "[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)",
+            "https://cdn.tailwindcss.com"
+        )
+
+        # 2. 쿠팡 파트너스 수익 링크로 교체
+        if topic.get("coupang_url"):
+            html = re.sub(
+                r'href="https://www\.coupang\.com/np/search\?q=[^"]+"',
+                f'href="{topic["coupang_url"]}"',
+                html
+            )
+
+        with open(filepath, "w", encoding="utf-8") as f:
+            f.write(html)
+    print("기존 글 디자인 복구 및 수익 링크 적용 완료!")
+
 def generate_post(topic):
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    search_url = f"https://www.coupang.com/np/search?q={urllib.parse.quote(topic['keyword'])}"
+    target_url = topic.get("coupang_url") or f"https://www.coupang.com/np/search?q={urllib.parse.quote(topic['keyword'])}"
 
     prompt = f"""
 당신은 한국 최고의 가성비 IT/생활가전 전문 에디터입니다.
@@ -63,7 +121,7 @@ def generate_post(topic):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{topic['title']} | 코리아 아이템 픽</title>
   <meta name="description" content="{topic['title']} - 3만~10만원대 가성비 스펙 비교 및 구매 가이드">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans">
   <header class="bg-white border-b sticky top-0 z-10">
@@ -87,7 +145,7 @@ def generate_post(topic):
     <div class="mt-10 p-6 bg-blue-50 rounded-xl text-center border border-blue-100">
       <p class="font-bold text-lg text-gray-900 mb-2">🔥 실시간 최저가 및 로켓배송 확인하기</p>
       <p class="text-sm text-gray-600 mb-4">오늘 기준 가장 후기가 많고 할인율이 높은 제품을 바로 확인해 보세요.</p>
-      <a href="{search_url}" target="_blank" rel="noopener noreferrer"
+      <a href="{target_url}" target="_blank" rel="noopener noreferrer"
          class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow transition">
         쿠팡에서 '{topic['keyword']}' 최저가 보기 →
       </a>
@@ -128,7 +186,7 @@ def rebuild_index(meta):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Korea Item Pick | 1인 가구·직장인 가성비 꿀템 스펙 비교</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
 </head>
 <body class="bg-gray-50 text-gray-800">
   <header class="bg-white border-b">
@@ -148,6 +206,7 @@ def rebuild_index(meta):
         f.write(index_html)
 
 def main():
+    fix_existing_posts()
     meta = load_meta()
     done_slugs = {item["slug"] for item in meta}
     next_topic = next((t for t in TOPICS if t["slug"] not in done_slugs), None)
