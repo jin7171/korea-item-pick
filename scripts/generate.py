@@ -42,10 +42,30 @@ TOPICS = [
         "keyword": "저소음 가성비 기계식 키보드",
         "coupang_url": "https://link.coupang.com/a/jbRrjJ3gGq"
     },
-    {"slug": "portable-hand-warmer", "title": "겨울 출퇴근 필수품 충전식 손난로 보조배터리 TOP 3 비교", "keyword": "충전식 손난로"},
-    {"slug": "desk-foot-warmer", "title": "사무실 책상 밑 발난로 파티션 히터 가성비 TOP 3 비교", "keyword": "사무실 발난로"},
-    {"slug": "laptop-stand-aluminum", "title": "거북목 예방 알루미늄 노트북 거치대 가성비 TOP 3 비교", "keyword": "알루미늄 노트북 거치대"},
-    {"slug": "wireless-handy-vacuum", "title": "책상·차량용 무선 미니 핸디 청소기 가성비 TOP 3 스펙 비교", "keyword": "무선 미니 핸디 청소기"},
+    {
+        "slug": "portable-hand-warmer",
+        "title": "겨울 출퇴근 필수품 충전식 손난로 보조배터리 TOP 3 비교",
+        "keyword": "충전식 손난로",
+        "coupang_url": "https://link.coupang.com/a/jbSsmTqkoK"
+    },
+    {
+        "slug": "desk-foot-warmer",
+        "title": "사무실 책상 밑 발난로 파티션 히터 가성비 TOP 3 비교",
+        "keyword": "사무실 발난로",
+        "coupang_url": "https://link.coupang.com/a/jbSt2dS1QW"
+    },
+    {
+        "slug": "laptop-stand-aluminum",
+        "title": "거북목 예방 알루미늄 노트북 거치대 가성비 TOP 3 비교",
+        "keyword": "알루미늄 노트북 거치대",
+        "coupang_url": "https://link.coupang.com/a/jbSvrk2mSy"
+    },
+    {
+        "slug": "wireless-handy-vacuum",
+        "title": "책상·차량용 무선 미니 핸디 청소기 가성비 TOP 3 스펙 비교",
+        "keyword": "무선 미니 핸디 청소기",
+        "coupang_url": "https://link.coupang.com/a/jbSwXHOjWm"
+    },
 ]
 
 META_FILE = "docs/posts_meta.json"
