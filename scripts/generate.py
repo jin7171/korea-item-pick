@@ -6,65 +6,95 @@ import urllib.parse
 from google import genai
 
 TOPICS = [
-    {
-        "slug": "mini-humidifier-top3",
-        "title": "자취방·사무실용 가성비 미니 가습기 추천 TOP 3 스펙 비교",
-        "keyword": "가성비 미니 가습기",
-        "coupang_url": "https://link.coupang.com/a/jbRfSr8Kmy"
+   {
+        "slug": "all-in-one-robot-vacuum",
+        "title": "올인원 물걸레 로봇청소기 추천 TOP 3 스펙·성능 비교",
+        "keyword": "올인원 로봇청소기",
+        "coupang_url": "https://link.coupang.com/a/jctkVRc8US"
     },
     {
-        "slug": "desk-monitor-lightbar",
-        "title": "눈 편한 데스크테리어 모니터 라이트바 가성비 추천 TOP 3 비교",
-        "keyword": "모니터 라이트바",
-        "coupang_url": "https://link.coupang.com/a/jbRjDDTHuC"
+        "slug": "food-waste-disposer-top3",
+        "title": "냄새 없는 건조분쇄형 음식물처리기 추천 TOP 3 비교",
+        "keyword": "건조분쇄형 음식물처리기",
+        "coupang_url": "https://link.coupang.com/a/jctmUL5E60"
     },
     {
-        "slug": "wireless-vertical-mouse",
-        "title": "손목 통증 줄이는 가성비 무선 버티컬 마우스 TOP 3 비교",
-        "keyword": "무선 버티컬 마우스",
-        "coupang_url": "https://link.coupang.com/a/jbRlDavNVk"
+        "slug": "mini-clothes-dryer-1person",
+        "title": "1인 가구 자취방 미니 의류건조기 추천 TOP 3 비교",
+        "keyword": "미니 의류건조기",
+        "coupang_url": "https://link.coupang.com/a/jctowAv6OW"
     },
     {
-        "slug": "mini-air-fryer-1person",
-        "title": "1인 가구 자취생 필수템 미니 에어프라이어 TOP 3 스펙 비교",
-        "keyword": "1인용 미니 에어프라이어",
-        "coupang_url": "https://link.coupang.com/a/jbRnoebBsa"
+        "slug": "no-install-dishwasher-top3",
+        "title": "무설치 3인용·6인용 식기세척기 추천 TOP 3 스펙 비교",
+        "keyword": "무설치 식기세척기",
+        "coupang_url": "https://link.coupang.com/a/jctpXTryjk"
     },
     {
-        "slug": "gan-multi-charger-65w",
-        "title": "노트북·폰 동시충전 65W GaN 멀티충전기 가성비 TOP 3 비교",
-        "keyword": "65W GaN 멀티충전기",
-        "coupang_url": "https://link.coupang.com/a/jbRpkY6H2y"
+        "slug": "premium-heated-humidifier",
+        "title": "세척 편한 프리미엄 가열식 가습기 추천 TOP 3 비교",
+        "keyword": "가열식 가습기",
+        "coupang_url": "https://link.coupang.com/a/jctrm7ZwMC"
     },
     {
-        "slug": "mechanical-keyboard-50k",
-        "title": "사무실 저소음 5만원대 가성비 기계식 키보드 추천 TOP 3",
-        "keyword": "저소음 가성비 기계식 키보드",
-        "coupang_url": "https://link.coupang.com/a/jbRrjJ3gGq"
+        "slug": "carbon-heating-mat-top3",
+        "title": "전자파 없는 카본매트·온수매트 추천 TOP 3 비교",
+        "keyword": "카본매트",
+        "coupang_url": "https://link.coupang.com/a/jctsQwwKmy"
     },
     {
-        "slug": "portable-hand-warmer",
-        "title": "겨울 출퇴근 필수품 충전식 손난로 보조배터리 TOP 3 비교",
-        "keyword": "충전식 손난로",
-        "coupang_url": "https://link.coupang.com/a/jbSsmTqkoK"
+        "slug": "cordless-vacuum-cleaner-top3",
+        "title": "가성비 무선 청소기 흡입력·무게 비교 추천 TOP 3",
+        "keyword": "무선 청소기",
+        "coupang_url": "https://link.coupang.com/a/jctulKVfem"
     },
     {
-        "slug": "desk-foot-warmer",
-        "title": "사무실 책상 밑 발난로 파티션 히터 가성비 TOP 3 비교",
-        "keyword": "사무실 발난로",
-        "coupang_url": "https://link.coupang.com/a/jbSt2dS1QW"
+        "slug": "air-purifier-20pyeong-top3",
+        "title": "원룸·20평대 가성비 공기청정기 추천 TOP 3 스펙 비교",
+        "keyword": "공기청정기",
+        "coupang_url": "https://link.coupang.com/a/jctvT5cLKu"
     },
     {
-        "slug": "laptop-stand-aluminum",
-        "title": "거북목 예방 알루미늄 노트북 거치대 가성비 TOP 3 비교",
-        "keyword": "알루미늄 노트북 거치대",
-        "coupang_url": "https://link.coupang.com/a/jbSvrk2mSy"
+        "slug": "automatic-coffee-machine-top3",
+        "title": "홈카페 전자동 커피머신 입문·가성비 추천 TOP 3 비교",
+        "keyword": "전자동 커피머신",
+        "coupang_url": "여기에_쿠팡파트너스_링크_입력"
     },
     {
-        "slug": "wireless-handy-vacuum",
-        "title": "책상·차량용 무선 미니 핸디 청소기 가성비 TOP 3 스펙 비교",
-        "keyword": "무선 미니 핸디 청소기",
-        "coupang_url": "https://link.coupang.com/a/jbSwXHOjWm"
+        "slug": "budget-laptop-student-office",
+        "title": "대학생·직장인 가성비 노트북 추천 TOP 3 스펙 비교",
+        "keyword": "가성비 노트북",
+        "coupang_url": "https://link.coupang.com/a/jctxozSMBU"
+    },
+    {
+        "slug": "gaming-monitor-27-32-top3",
+        "title": "27인치·32인치 가성비 게이밍 모니터 추천 TOP 3 비교",
+        "keyword": "게이밍 모니터",
+        "coupang_url": "https://link.coupang.com/a/jctzIzAbOm"
+    },
+    {
+        "slug": "tablet-pc-study-video-top3",
+        "title": "필기·영상용 가성비 태블릿 PC 추천 TOP 3 스펙 비교",
+        "keyword": "태블릿 PC",
+        "coupang_url": "https://link.coupang.com/a/jctBIe3fbM"
+    },
+    {
+        "slug": "anc-bluetooth-headphone-top3",
+        "title": "노이즈캔슬링 블루투스 헤드폰 추천 TOP 3 음질 비교",
+        "keyword": "노이즈캔슬링 헤드폰",
+        "coupang_url": "https://link.coupang.com/a/jctDYwQC5Y"
+    },
+    {
+        "slug": "mini-beam-projector-4k-top3",
+        "title": "자취방 홈시네마 미니 빔프로젝터 추천 TOP 3 비교",
+        "keyword": "미니 빔프로젝터",
+        "coupang_url": "https://link.coupang.com/a/jctFts4Zmm"
+    },
+    {
+        "slug": "electric-motion-desk-top3",
+        "title": "전동 높이조절 모션데스크 가성비 추천 TOP 3 비교",
+        "keyword": "전동 모션데스크",
+        "coupang_url": "https://link.coupang.com/a/jctGT6byrk"
     },
 ]
 
