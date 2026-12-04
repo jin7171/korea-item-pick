@@ -170,7 +170,7 @@ def generate_post(topic):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{topic['title']} | 코리아 아이템 픽</title>
-  <meta name="description" content="{topic['title']} - 3만~10만원대 가성비 스펙 비교 및 구매 가이드">
+  <meta name="description" content="{topic['title']} - 실패 없는 가성비 생활가전·IT 기기 핵심 스펙 비교">
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans">
@@ -242,7 +242,7 @@ def rebuild_index(meta):
   <header class="bg-white border-b">
     <div class="max-w-4xl mx-auto px-4 py-6">
       <h1 class="text-2xl font-extrabold text-blue-600">Korea Item Pick</h1>
-      <p class="text-sm text-gray-500 mt-1">3만~10만원대 실패 없는 가성비 소형가전 & 데스크테리어 스펙 비교</p>
+      <p class="text-sm text-gray-500 mt-1">실패 없는 가성비 생활가전·IT 기기 핵심 스펙 비교</p>
     </div>
   </header>
   <main class="max-w-4xl mx-auto px-4 py-8">
