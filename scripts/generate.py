@@ -58,7 +58,7 @@ TOPICS = [
         "slug": "automatic-coffee-machine-top3",
         "title": "홈카페 전자동 커피머신 입문·가성비 추천 TOP 3 비교",
         "keyword": "전자동 커피머신",
-        "coupang_url": "여기에_쿠팡파트너스_링크_입력"
+        "coupang_url": " https://link.coupang.com/a/jfR62zfcY0"
     },
     {
         "slug": "budget-laptop-student-office",
