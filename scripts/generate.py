@@ -6,7 +6,7 @@ import urllib.parse
 from google import genai
 
 TOPICS = [
-   {
+    {
         "slug": "all-in-one-robot-vacuum",
         "title": "올인원 물걸레 로봇청소기 추천 TOP 3 스펙·성능 비교",
         "keyword": "올인원 로봇청소기",
@@ -121,14 +121,12 @@ def fix_existing_posts():
         with open(filepath, "r", encoding="utf-8") as f:
             html = f.read()
 
-        # 1. 깨진 Tailwind CSS 주소 복구
         html = html.replace(
             "https://cdn.tailwindcss.com",
             "https://cdn.tailwindcss.com"
         )
 
-        # 2. 쿠팡 파트너스 수익 링크로 교체
-        if topic.get("coupang_url"):
+        if topic.get("coupang_url") and topic["coupang_url"].startswith("http"):
             html = re.sub(
                 r'href="https://www\.coupang\.com/np/search\?q=[^"]+"',
                 f'href="{topic["coupang_url"]}"',
@@ -141,7 +139,8 @@ def fix_existing_posts():
 
 def generate_post(topic):
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    target_url = topic.get("coupang_url") or f"https://www.coupang.com/np/search?q={urllib.parse.quote(topic['keyword'])}"
+    raw_url = topic.get("coupang_url", "")
+    target_url = raw_url if raw_url.startswith("http") else f"https://www.coupang.com/np/search?q={urllib.parse.quote(topic['keyword'])}"
 
     prompt = f"""
 당신은 한국 최고의 가성비 IT/생활가전 전문 에디터입니다.
@@ -171,9 +170,9 @@ def generate_post(topic):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{topic['title']} | 코리아 아이템 픽</title>
   <meta name="description" content="{topic['title']} - 실패 없는 가성비 생활가전·IT 기기 핵심 스펙 비교">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F"></script>
+<script async src="[https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F](https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F)"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
@@ -196,16 +195,29 @@ def generate_post(topic):
       <p class="text-sm text-gray-400 mt-2">업데이트: {today}</p>
     </div>
 
+    <div class="mb-8 p-5 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <p class="font-bold text-gray-900">인기 '{topic['keyword']}' 실시간 최저가·후기 확인</p>
+        <p class="text-xs text-gray-500 mt-1">현재 할인 중인 로켓배송 베스트 모델을 바로 확인해 보세요.</p>
+      </div>
+      <a href="{target_url}" target="_blank" rel="noopener noreferrer"
+         onclick="gtag('event', 'coupang_click', {{'keyword': '{topic['keyword']}', 'position': 'top'}})"
+         class="shrink-0 text-center bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-3 px-6 rounded-lg shadow-sm transition">
+        최저가 바로 보기
+      </a>
+    </div>
+
     <article class="prose max-w-none space-y-6 leading-relaxed">
       {content}
     </article>
 
-    <div class="mt-10 p-6 bg-blue-50 rounded-xl text-center border border-blue-100">
-      <p class="font-bold text-lg text-gray-900 mb-2">🔥 실시간 최저가 및 로켓배송 확인하기</p>
-      <p class="text-sm text-gray-600 mb-4">오늘 기준 가장 후기가 많고 할인율이 높은 제품을 바로 확인해 보세요.</p>
+    <div class="mt-10 p-6 bg-blue-50 rounded-xl text-center border border-blue-200">
+      <p class="font-bold text-lg text-gray-900 mb-2">오늘 기준 '{topic['keyword']}' 실시간 최저가 및 로켓배송 확인</p>
+      <p class="text-sm text-gray-600 mb-5">구매 전 실사용자 후기와 카드 할인 혜택을 한 번에 확인해 보세요.</p>
       <a href="{target_url}" target="_blank" rel="noopener noreferrer"
-         class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow transition">
-        쿠팡에서 '{topic['keyword']}' 최저가 보기 →
+         onclick="gtag('event', 'coupang_click', {{'keyword': '{topic['keyword']}', 'position': 'bottom'}})"
+         class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-8 rounded-lg shadow transition">
+        쿠팡에서 '{topic['keyword']}' 최저가 보기
       </a>
     </div>
 
@@ -244,9 +256,9 @@ def rebuild_index(meta):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Korea Item Pick | 1인 가구·직장인 가성비 꿀템 스펙 비교</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F"></script>
+<script async src="[https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F](https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F)"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
@@ -272,14 +284,14 @@ def rebuild_index(meta):
         f.write(index_html)
 
 def generate_seo_files(meta):
-    base_url = "https://jin7171.github.io/korea-item-pick"
+    base_url = "[https://jin7171.github.io/korea-item-pick](https://jin7171.github.io/korea-item-pick)"
     today = datetime.datetime.now().strftime("%Y-%m-%d")
 
     urls = [f"  <url>\n    <loc>{base_url}/</loc>\n    <lastmod>{today}</lastmod>\n  </url>"]
     for item in meta:
         urls.append(f"  <url>\n    <loc>{base_url}/posts/{item['slug']}.html</loc>\n    <lastmod>{item['date']}</lastmod>\n  </url>")
 
-    sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>"
+    sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)">\n' + "\n".join(urls) + "\n</urlset>"
     with open("docs/sitemap.xml", "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
 
