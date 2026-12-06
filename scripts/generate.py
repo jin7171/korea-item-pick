@@ -172,6 +172,14 @@ def generate_post(topic):
   <title>{topic['title']} | 코리아 아이템 픽</title>
   <meta name="description" content="{topic['title']} - 실패 없는 가성비 생활가전·IT 기기 핵심 스펙 비교">
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-MRE3SS7G5F');
+</script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans">
   <header class="bg-white border-b sticky top-0 z-10">
@@ -237,6 +245,14 @@ def rebuild_index(meta):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Korea Item Pick | 1인 가구·직장인 가성비 꿀템 스펙 비교</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-MRE3SS7G5F');
+</script>
 </head>
 <body class="bg-gray-50 text-gray-800">
   <header class="bg-white border-b">
