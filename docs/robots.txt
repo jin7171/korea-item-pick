@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://jin7171.github.io/korea-item-pick/sitemap.xml
+Sitemap: [https://jin7171.github.io/korea-item-pick](https://jin7171.github.io/korea-item-pick)/sitemap.xml
