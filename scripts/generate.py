@@ -96,6 +96,66 @@ TOPICS = [
         "keyword": "전동 모션데스크",
         "coupang_url": "https://link.coupang.com/a/jctGT6byrk"
     },
+    {
+        "slug": "bathroom-fan-heater-top3",
+        "title": "겨울 욕실·화장실 방수 온풍기 추천 TOP 3 스펙 비교",
+        "keyword": "욕실 온풍기",
+        "coupang_url": "https://link.coupang.com/a/jixrQHaZBA"
+    },
+    {
+        "slug": "clothes-care-styler-top3",
+        "title": "겨울 코트·패딩 관리 의류관리기 추천 TOP 3 성능 비교",
+        "keyword": "의류관리기",
+        "coupang_url": "https://link.coupang.com/a/jixu2QBMhU"
+    },
+    {
+        "slug": "compact-massage-chair-top3",
+        "title": "좁은 거실·효도 선물 소형 안마의자 추천 TOP 3 비교",
+        "keyword": "소형 안마의자",
+        "coupang_url": "https://link.coupang.com/a/jixwmBFipg"
+    },
+    {
+        "slug": "dry-foot-bath-top3",
+        "title": "물 없이 편한 원적외선 건식 족욕기 추천 TOP 3 비교",
+        "keyword": "건식 족욕기",
+        "coupang_url": "https://link.coupang.com/a/jixySELZE4"
+    },
+    {
+        "slug": "stainless-air-fryer-top3",
+        "title": "코팅 벗겨짐 없는 올스텐 에어프라이어 추천 TOP 3 비교",
+        "keyword": "올스텐 에어프라이어",
+        "coupang_url": "https://link.coupang.com/a/jixAEjlrjw"
+    },
+    {
+        "slug": "bldc-hair-dryer-top3",
+        "title": "빠른 건조 가성비 BLDC 헤어드라이기 추천 TOP 3 비교",
+        "keyword": "BLDC 헤어드라이기",
+        "coupang_url": "https://link.coupang.com/a/jixCpO5Bnx"
+    },
+    {
+        "slug": "temp-control-kettle-top3",
+        "title": "분유·드립커피용 온도조절 전기포트 추천 TOP 3 비교",
+        "keyword": "온도조절 전기포트",
+        "coupang_url": "https://link.coupang.com/a/jixDZ2iBHw"
+    },
+    {
+        "slug": "interior-bluetooth-speaker-top3",
+        "title": "음질·감성 다 잡은 인테리어 블루투스 스피커 추천 TOP 3",
+        "keyword": "인테리어 블루투스 스피커",
+        "coupang_url": "https://link.coupang.com/a/jixGGLEkG4"
+    },
+    {
+        "slug": "quiet-mechanical-keyboard-top3",
+        "title": "사무실·재택근무용 저소음 기계식 키보드 추천 TOP 3 비교",
+        "keyword": "저소음 기계식 키보드",
+        "coupang_url": "https://link.coupang.com/a/jixIELTnxs"
+    },
+    {
+        "slug": "laptop-pd-powerbank-top3",
+        "title": "노트북 고속충전 대용량 PD 보조배터리 추천 TOP 3 비교",
+        "keyword": "노트북 고속 보조배터리",
+        "coupang_url": "https://link.coupang.com/a/jixKKFe8zY"
+    },
 ]
 
 META_FILE = "docs/posts_meta.json"
