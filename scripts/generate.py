@@ -168,9 +168,9 @@ def generate_post(topic):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{topic['title']} | 코리아 아이템 픽</title>
   <meta name="description" content="{topic['title']} - 실패 없는 가성비 생활가전·IT 기기 핵심 스펙 비교">
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google tag (gtag.js) -->
-<script async src="[https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F](https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F)"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
@@ -254,9 +254,9 @@ def rebuild_index(meta):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Korea Item Pick | 1인 가구·직장인 가성비 꿀템 스펙 비교</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google tag (gtag.js) -->
-<script async src="[https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F](https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F)"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MRE3SS7G5F"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
@@ -282,14 +282,14 @@ def rebuild_index(meta):
         f.write(index_html)
 
 def generate_seo_files(meta):
-    base_url = "[https://jin7171.github.io/korea-item-pick](https://jin7171.github.io/korea-item-pick)"
+    base_url = "https://jin7171.github.io/korea-item-pick"
     today = datetime.datetime.now().strftime("%Y-%m-%d")
 
     urls = [f"  <url>\n    <loc>{base_url}/</loc>\n    <lastmod>{today}</lastmod>\n  </url>"]
     for item in meta:
         urls.append(f"  <url>\n    <loc>{base_url}/posts/{item['slug']}.html</loc>\n    <lastmod>{item['date']}</lastmod>\n  </url>")
 
-    sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)">\n' + "\n".join(urls) + "\n</urlset>"
+    sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>"
     with open("docs/sitemap.xml", "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
 
