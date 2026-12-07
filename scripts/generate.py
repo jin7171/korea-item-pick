@@ -161,6 +161,22 @@ def generate_post(topic):
     content = re.sub(r"\s*```$", "", content)
 
     today = datetime.datetime.now().strftime("%Y-%m-%d")
+    recent_posts = load_meta()[-3:]
+    related_cards = ""
+    for item in reversed(recent_posts):
+        related_cards += f"""
+        <a href="{item['slug']}.html" class="block p-4 bg-gray-50 hover:bg-blue-50 rounded-lg border border-gray-200 transition">
+          <span class="text-xs font-semibold text-blue-600">인기 비교</span>
+          <p class="text-sm font-bold text-gray-800 mt-1">{item['title']}</p>
+        </a>"""
+
+    related_section = f"""
+    <section class="mt-10 pt-8 border-t border-gray-200">
+      <h2 class="text-lg font-bold text-gray-900 mb-4">함께 많이 보는 가성비 비교 글</h2>
+      <div class="grid gap-3 sm:grid-cols-3">
+        {related_cards}
+      </div>
+    </section>""" if related_cards else ""
     full_html = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -205,6 +221,7 @@ def generate_post(topic):
           최저가 바로 보기
         </a>
       </div>
+      {related_section}
       <p class="text-[11px] text-gray-400 mt-3 pt-2 border-t border-slate-200">
         * 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.
       </p>
@@ -223,7 +240,7 @@ def generate_post(topic):
         쿠팡에서 '{topic['keyword']}' 최저가 보기
       </a>
     </div>
-
+    {related_section}
     <p class="text-xs text-gray-400 text-center mt-8">
       이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.
     </p>
