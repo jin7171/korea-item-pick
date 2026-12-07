@@ -203,6 +203,9 @@ def generate_post(topic):
          class="shrink-0 text-center bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-3 px-6 rounded-lg shadow-sm transition">
         최저가 바로 보기
       </a>
+      <p class="text-[11px] text-gray-400 mt-3 pt-2 border-t border-slate-200">
+        * 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.
+      </p>
     </div>
 
     <article class="prose max-w-none space-y-6 leading-relaxed">
