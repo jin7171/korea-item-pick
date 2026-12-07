@@ -221,7 +221,7 @@ def generate_post(topic):
           최저가 바로 보기
         </a>
       </div>
-      {related_section}
+    
       <p class="text-[11px] text-gray-400 mt-3 pt-2 border-t border-slate-200">
         * 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.
       </p>
