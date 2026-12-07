@@ -140,7 +140,7 @@ def generate_post(topic):
     raw_url = topic.get("coupang_url", "")
     target_url = raw_url if raw_url.startswith("http") else f"https://www.coupang.com/np/search?q={urllib.parse.quote(topic['keyword'])}"
 
-prompt = f"""
+    prompt = f"""
 당신은 한국 최고의 가성비 IT/생활가전 전문 에디터입니다.
 주제: "{topic['title']}"
 핵심 검색 키워드: "{topic['keyword']}"
