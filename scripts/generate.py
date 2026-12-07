@@ -58,7 +58,7 @@ TOPICS = [
         "slug": "automatic-coffee-machine-top3",
         "title": "홈카페 전자동 커피머신 입문·가성비 추천 TOP 3 비교",
         "keyword": "전자동 커피머신",
-        "coupang_url": " https://link.coupang.com/a/jfR62zfcY0"
+        "coupang_url": "https://link.coupang.com/a/jfR62zfcY0"
     },
     {
         "slug": "budget-laptop-student-office",
@@ -112,7 +112,7 @@ def save_meta(meta):
         json.dump(meta, f, ensure_ascii=False, indent=2)
 
 def fix_existing_posts():
-    """기존 발행 글의 깨진 CSS 복구 및 쿠팡 파트너스 수익 링크 일괄 반영"""
+    """기존 발행 글의 깨진 마크다운 링크 복구 및 쿠팡 파트너스 수익 링크 일괄 반영"""
     for topic in TOPICS:
         filepath = os.path.join(POSTS_DIR, f"{topic['slug']}.html")
         if not os.path.exists(filepath):
@@ -121,10 +121,8 @@ def fix_existing_posts():
         with open(filepath, "r", encoding="utf-8") as f:
             html = f.read()
 
-        html = html.replace(
-            "https://cdn.tailwindcss.com",
-            "https://cdn.tailwindcss.com"
-        )
+        # 깨진 마크다운 형태 링크([url](url)) 일괄 복구
+        html = re.sub(r'\[(https?://[^\]]+)\]\([^)]+\)', r'\1', html)
 
         if topic.get("coupang_url") and topic["coupang_url"].startswith("http"):
             html = re.sub(
